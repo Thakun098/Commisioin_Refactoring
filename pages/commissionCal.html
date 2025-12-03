@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commission Calculator</title>
+    <script src="https://kit.fontawesome.com/c3b4a912fa.js" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            text-align: center;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        form {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #556cd6;
+        }
+
+        .result {
+            flex: 1;
+            min-width: 250px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .result-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-value.highlight {
+            color: #667eea;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="back-button">
+            <button style="color: white; text-decoration: none;" onclick="window.location.href='/index.html'"><i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+        <h1>💰 Commission Calculator</h1>
+
+        <form id="commissionForm">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" minlength="1" maxlength="50" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+                <label for="locks">Locks</label>
+                <input type="number" id="locks" name="locks" min="1" max="70" required>
+            </div>
+            <div class="form-group">
+                <label for="stocks">Stocks</label>
+                <input type="number" id="stocks" name="stocks" min="1" max="80" required>
+            </div>
+            <div class="form-group">
+                <label for="barrels">Barrels</label>
+                <input type="number" id="barrels" name="barrels" min="1" max="90" required>
+            </div>
+            <button type="submit">คำนวณคอมมิชชั่น</button>
+        </form>
+
+        <div class="result">
+            <h2>📊 ผลการคำนวณ</h2>
+            <div class="result-item"><span class="result-label">Name:</span><span class="result-value"
+                    id="resultName">-</span></div>
+            <div class="result-item"><span class="result-label">Locks:</span><span class="result-value"
+                    id="resultLocks">-</span></div>
+            <div class="result-item"><span class="result-label">Stocks:</span><span class="result-value"
+                    id="resultStocks">-</span></div>
+            <div class="result-item"><span class="result-label">Barrels:</span><span class="result-value"
+                    id="resultBarrels">-</span></div>
+            <div class="result-item"><span class="result-label">ยอดขาย:</span><span class="result-value"
+                    id="resultSales">-</span></div>
+            <div class="result-item"><span class="result-label">คอมมิชชั่น:</span><span class="result-value highlight"
+                    id="resultCommission">-</span></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('commissionForm');
+
+        function loadFromStorage() {
+            const data = JSON.parse(localStorage.getItem('commissionData'));
+            if (data) {
+                document.getElementById('name').value = data.name;
+                document.getElementById('locks').value = data.locks;
+                document.getElementById('stocks').value = data.stocks;
+                document.getElementById('barrels').value = data.barrels;
+
+                // แสดงผลลัพธ์เดิมถ้ามี
+                if (data.result) {
+                    document.getElementById('resultName').textContent = data.result.name;
+                    document.getElementById('resultLocks').textContent = data.result.locks;
+                    document.getElementById('resultStocks').textContent = data.result.stocks;
+                    document.getElementById('resultBarrels').textContent = data.result.barrels;
+                    document.getElementById('resultSales').textContent = `$${data.result.sales}`;
+                    document.getElementById('resultCommission').textContent = `$${data.result.commission}`;
+                }
+            }
+        }
+
+        // โหลดข้อมูลเก่าเมื่อเปิดหน้า
+        loadFromStorage();
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const locks = parseInt(document.getElementById('locks').value);
+            const stocks = parseInt(document.getElementById('stocks').value);
+            const barrels = parseInt(document.getElementById('barrels').value);
+
+            try {
+                const response = await fetch('http://localhost:3000/api/commissions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, locks, stocks, barrels })
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    // แสดงผลลัพธ์
+                    const resultData = {
+                        name: data.data.name,
+                        locks: data.data.locks,
+                        stocks: data.data.stocks,
+                        barrels: data.data.barrels,
+                        sales: data.data.sales,
+                        commission: data.data.commission
+                    };
+
+                    document.getElementById('resultName').textContent = resultData.name;
+                    document.getElementById('resultLocks').textContent = resultData.locks;
+                    document.getElementById('resultStocks').textContent = resultData.stocks;
+                    document.getElementById('resultBarrels').textContent = resultData.barrels;
+                    document.getElementById('resultSales').textContent = `$${resultData.sales}`;
+                    document.getElementById('resultCommission').textContent = `$${resultData.commission}`;
+
+                    // เซฟข้อมูลลง localStorage
+                    localStorage.setItem('commissionData', JSON.stringify({ name, locks, stocks, barrels, result: resultData }));
+                } else {
+                    alert(data.message || 'เกิดข้อผิดพลาด');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้');
+            }
+        });
+    </script>
+</body>
+
+</html>

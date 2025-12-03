@@ -1,309 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Commission Calculator</title>
+    <title>Document</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             padding: 20px;
         }
 
         .container {
+            max-width: 900px;
+            margin: auto;
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            padding: 40px;
-            max-width: 500px;
-            width: 100%;
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
         }
 
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-            font-size: 28px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
+        .small-box {
+            background: white;
+            color: black;
+            padding: 20px;
             border-radius: 10px;
-            font-size: 16px;
-            transition: all 0.3s;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
-        .range-hint {
-            font-size: 12px;
-            color: #999;
-            margin-top: 4px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
         }
 
         button {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            width: 50%;
+            padding: 12px;
             border: none;
-            border-radius: 10px;
-            font-size: 16px;
+            border-radius: 20px;
+            background: #667eea;
+            color: white;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
             margin-top: 10px;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        .result {
-            margin-top: 30px;
-            padding: 25px;
-            background: #f8f9fa;
-            border-radius: 15px;
-            display: none;
-        }
-
-        .result.show {
-            display: block;
-            animation: slideIn 0.3s ease-out;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .result h2 {
-            color: #333;
-            margin-bottom: 15px;
-            font-size: 20px;
-        }
-
-        .result-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .result-item:last-child {
-            border-bottom: none;
-        }
-
-        .result-label {
-            color: #666;
-            font-weight: 500;
-        }
-
-        .result-value {
-            color: #333;
-            font-weight: 600;
-        }
-
-        .result-value.highlight {
-            color: #667eea;
-            font-size: 18px;
-        }
-
-        .error {
-            background: #fee;
-            color: #c33;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 20px;
-            display: none;
-        }
-
-        .error.show {
-            display: block;
-            animation: slideIn 0.3s ease-out;
-        }
-
-        .loading {
-            display: none;
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .loading.show {
-            display: block;
-        }
-
-        .spinner {
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #667eea;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
+
 <body>
     <div class="container">
-        <h1>💰 Commission Calculator</h1>
-        
-        <form id="commissionForm">
-            <div class="form-group">
-                <label for="locks">Locks</label>
-                <input type="number" id="locks" name="locks" min="1" max="70" required>
-                <div class="range-hint">ช่วงค่า: 1-70</div>
-            </div>
-
-            <div class="form-group">
-                <label for="stocks">Stocks</label>
-                <input type="number" id="stocks" name="stocks" min="1" max="80" required>
-                <div class="range-hint">ช่วงค่า: 1-80</div>
-            </div>
-
-            <div class="form-group">
-                <label for="barrels">Barrels</label>
-                <input type="number" id="barrels" name="barrels" min="1" max="90" required>
-                <div class="range-hint">ช่วงค่า: 1-90</div>
-            </div>
-
-            <button type="submit">คำนวณคอมมิชชั่น</button>
-        </form>
-
-        <div class="loading" id="loading">
-            <div class="spinner"></div>
+        <div class="small-box">
+            <h1>Commission Calculator</h1>
+            <button id="conditionsBtn" type="button">
+                เงื่อนไขการคำนวน
+            </button>
+            <button>
+                <a href="/pages/commissionCal.html" style="color: white; text-decoration: none;">เข้าสู่โปรแกรม</a>
+            </button>
         </div>
+    </div>
+    <!-- Modal for conditions -->
+    <div id="conditionsModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" aria-label="ปิด">×</button>
+            <h2 id="modalTitle">เงื่อนไขการคำนวน</h2>
+            <div class="modal-content">
+                <p>โปรแกรม Commission มีตัวแปร 3 ตัว ได้แก่ locks, Stock และ Barrels <br>
+                    ซึ่งเป็นข้อมูลของพนักงานขายแต่ละคน โดยตัวเลขยอดขายคำนวณจาก <br>
+                    ยอดขาย (sales) = $45 * lock + $30 * Stocks + $25 * Barels <br>
+                    ค่าคอมมิชชั่นคือ 10% ของ $1,000 แรกบวก 15% จาก $800 ต่อไปและบวกอีก 20% ของยอดที่เกิน $1800 ซึ่งโปรแกรมรับค่าเป็นตัวเลขดังนี้ (1<=locks<=70, 1<=stocks<=80, 1<=barrels<=90)</p>
 
-        <div class="error" id="error"></div>
-
-        <div class="result" id="result">
-            <h2>📊 ผลการคำนวณ</h2>
-            <div class="result-item">
-                <span class="result-label">Locks:</span>
-                <span class="result-value" id="resultLocks">-</span>
             </div>
-            <div class="result-item">
-                <span class="result-label">Stocks:</span>
-                <span class="result-value" id="resultStocks">-</span>
-            </div>
-            <div class="result-item">
-                <span class="result-label">Barrels:</span>
-                <span class="result-value" id="resultBarrels">-</span>
-            </div>
-            <div class="result-item">
-                <span class="result-label">ยอดขาย:</span>
-                <span class="result-value" id="resultSales">-</span>
-            </div>
-            <div class="result-item">
-                <span class="result-label">คอมมิชชั่น:</span>
-                <span class="result-value highlight" id="resultCommission">-</span>
+            <div class="modal-actions">
+                <button id="modalOk" class="btn">ปิด</button>
             </div>
         </div>
     </div>
 
     <script>
-        const form = document.getElementById('commissionForm');
-        const loading = document.getElementById('loading');
-        const error = document.getElementById('error');
-        const result = document.getElementById('result');
+        (function () {
+            const btn = document.getElementById('conditionsBtn');
+            const modal = document.getElementById('conditionsModal');
+            const closeBtn = modal.querySelector('.modal-close');
+            const okBtn = document.getElementById('modalOk');
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            // ซ่อนผลลัพธ์และ error เก่า
-            result.classList.remove('show');
-            error.classList.remove('show');
-            loading.classList.add('show');
-
-            // ดึงข้อมูลจากฟอร์ม
-            const locks = parseInt(document.getElementById('locks').value);
-            const stocks = parseInt(document.getElementById('stocks').value);
-            const barrels = parseInt(document.getElementById('barrels').value);
-
-            try {
-                // เรียก API
-                const response = await fetch('http://localhost:3000/api/commissions', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        locks,
-                        stocks,
-                        barrels
-                    })
-                });
-
-                const data = await response.json();
-
-                loading.classList.remove('show');
-
-                if (data.success) {
-                    // แสดงผลลัพธ์
-                    document.getElementById('resultLocks').textContent = data.data.locks;
-                    document.getElementById('resultStocks').textContent = data.data.stocks;
-                    document.getElementById('resultBarrels').textContent = data.data.barrels;
-                    document.getElementById('resultSales').textContent = `$${data.data.sales}`;
-                    document.getElementById('resultCommission').textContent = `$${data.data.commission}`;
-                    
-                    result.classList.add('show');
-                } else {
-                    // แสดง error
-                    error.textContent = data.message || 'เกิดข้อผิดพลาด';
-                    error.classList.add('show');
-                }
-            } catch (err) {
-                loading.classList.remove('show');
-                error.textContent = 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้';
-                error.classList.add('show');
-                console.error('Error:', err);
+            function openModal() {
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+                // trap focus if needed (simple): focus close button
+                closeBtn.focus();
             }
-        });
+
+            function closeModal() {
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                btn.focus();
+            }
+
+            btn.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            okBtn.addEventListener('click', closeModal);
+
+            // click outside modal to close
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+
+            // close on Escape
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('open')) {
+                    closeModal();
+                }
+            });
+        })();
     </script>
+
+    <style>
+        /* Modal styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999
+        }
+
+        .modal-overlay.open {
+            display: flex
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 560px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 10px;
+            top: 8px;
+            border: none;
+            background: transparent;
+            font-size: 24px;
+            cursor: pointer
+        }
+
+        .modal h2 {
+            margin-top: 4px
+        }
+
+        .modal-content {
+            margin: 12px 0;
+            color: #333
+        }
+
+        .modal-actions {
+            text-align: right
+        }
+
+        .btn {
+            background: #667eea;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer
+        }
+    </style>
 </body>
+
 </html>
